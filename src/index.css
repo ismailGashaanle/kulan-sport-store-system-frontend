@@ -1,0 +1,204 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+/* ================= THEME ================= */
+@theme {
+  --color-background: #ffffff;
+  --color-foreground: #1a1a1a;
+  --font-poppins: "Poppins", sans-serif;
+  --secondary-Color: #042251;
+  --primary-Color: #c71117;
+  --accentColor: #f46f0f;
+  --redColor: #df0100;
+  --NavLinkColor: #333333;
+  --color-border: #e5e7eb;
+  --radius: 0.75rem;
+}
+
+/* ================= BASE ================= */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: "Poppins", sans-serif;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  a {
+    text-decoration: none;
+  }
+}
+
+/* ================= COMPONENTS ================= */
+@layer components {
+  /* Navbar */
+  .navbar {
+    @apply flex justify-between items-center px-8 py-4 shadow-md;
+    background-color: var(--color-background);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .nav-link {
+    color: var(--NavLinkColor);
+    @apply font-medium transition duration-300;
+  }
+
+  .nav-link:hover {
+    color: var(--secondary-Color);
+  }
+
+  /* Button */
+  .btn-primary {
+    @apply px-5 py-2 rounded-lg text-white transition duration-300;
+    background-color: var(--secondary-Color);
+  }
+
+  .btn-primary:hover {
+    background-color: var(--redColor);
+  }
+
+  /* Card */
+  .card {
+    background-color: var(--accentColor);
+    @apply p-5 rounded-xl shadow-md;
+  }
+
+  /* Glass Effect */
+  .glass {
+    background: rgba(255, 255, 255, 0.6);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--color-border);
+  }
+
+  /* Highlight text */
+  .highlight {
+    color: var(--secondary-Color);
+  }
+
+  /* Dashboard Card Styles */
+  .dashboard-card {
+    @apply bg-white rounded-xl shadow-md p-6 transition-all duration-300;
+  }
+
+  .dashboard-card:hover {
+    @apply shadow-xl transform -translate-y-1;
+  }
+
+  .stat-card {
+    @apply bg-gradient-to-br rounded-xl p-6 text-white transition-all duration-300;
+  }
+
+  .stat-card:hover {
+    @apply transform scale-105;
+  }
+}
+
+/* ================= ANIMATIONS ================= */
+@layer utilities {
+  /* Fade In */
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .animate-fade-in {
+    animation: fade-in 0.8s ease-out forwards;
+  }
+
+  /* Slide In */
+  @keyframes slide-in {
+    from {
+      opacity: 0;
+      transform: translateX(-30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  .animate-slide-in {
+    animation: slide-in 0.7s ease-out forwards;
+  }
+
+  /* Scale Hover */
+  .hover-scale {
+    transition: transform 0.3s ease;
+  }
+
+  .hover-scale:hover {
+    transform: scale(1.05);
+  }
+
+  /* Glow Effect */
+  .glow {
+    box-shadow: 0 0 15px rgba(58, 161, 62, 0.4);
+  }
+
+  /* Floating animation */
+  @keyframes float {
+    0%, 100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+
+  .animate-float {
+    animation: float 4s ease-in-out infinite;
+  }
+
+  /* Delay utilities */
+  .delay-100 { animation-delay: 0.1s; }
+  .delay-200 { animation-delay: 0.2s; }
+  .delay-300 { animation-delay: 0.3s; }
+}
+
+/* ================= CUSTOM STYLES ================= */
+/* Card Hover Effect */
+.product-card {
+  transition: all 0.4s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-8px);
+}
+
+/* Beautiful Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 20px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--accentColor);
+  border-radius: 20px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primary-Color);
+}
+
+/* Selection */
+::selection {
+  background: var(--primary-Color);
+  color: white;
+}
