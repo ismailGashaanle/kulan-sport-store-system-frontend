@@ -29,6 +29,10 @@ import ManagerDashboard from './component/dashboards/ManagerDashboard'
 import AdminUsers from './component/admin/AdminUsers'
 import ReportsAnalytics from './component/admin/ReportsAnalytics'  // ← ADD THIS IMPORT
 
+import Offline from './component/Offline'
+
+
+
 function App() {
   return (
     <Provider store={AppStore}>
@@ -45,8 +49,10 @@ function App() {
           }}
         />
         <Routes>
+           <Route path="/offline" element={<Offline />} />
           <Route path="/" element={<Body />}>
             <Route index element={<Home />} />
+           
             <Route path="products" element={<ProductList />} />
             <Route path="about" element={<About />} />
             <Route path="contact" element={<Contact />} />

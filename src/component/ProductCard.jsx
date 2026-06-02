@@ -68,7 +68,9 @@ function ProductCard({ product }) {
                 {category}
             </span>
 
-            <button 
+         {
+       user?.role ==="user" &&(
+           <button 
                 className='capitalize text-md hover:bg-[var(--primary-Color)] transition-all duration-300 flex items-center justify-center gap-2 md:text-lg bg-[var(--secondary-Color)] px-6 rounded-lg py-2 text-white font-semibold w-full'
                 onClick={handleAddToCart}
                 disabled={quantity === 0}
@@ -76,6 +78,8 @@ function ProductCard({ product }) {
                 <FaShoppingCart />
                 <span>{quantity === 0 ? "Out of Stock" : "Add to Cart"}</span>
             </button>
+       )
+          }
         </div>
     );
 }
